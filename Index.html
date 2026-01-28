@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>برای ندا ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .book {
+      width: 360px;
+      height: 520px;
+      background: #fff0f5;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      background: #fff0f5;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .hidden {
+      transform: translateX(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    h2 {
+      text-align: center;
+      color: #d63384;
+    }
+
+    p {
+      text-align: center;
+      color: #d63384;
+      font-size: 16px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      border: 1px solid #ff69b4;
+      padding: 10px;
+      resize: none;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    input[type=file] {
+      margin-top: 10px;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 15px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #ff69b4;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #d63384;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="book">
+
+  <!-- کاور -->
+  <div class="page" id="cover">
+    <h2 style="margin-top:120px;">تقدیم به ندا ❤️</h2>
+    <p>برای تو، که دلیل تمام آهنگ‌های قلبمی 💖</p>
+
+    <div style="text-align:center;margin-top:40px;">
+      <button onclick="startBook()">شروع کن عشقم 💕</button>
+    </div>
+  </div>
+
+  <!-- صفحه 1 -->
+  <div class="page hidden" id="page1">
+    <h2>آهنگ اول 💕</h2>
+    <input type="file" accept="audio/*" onchange="loadAudio(event,1)">
+    <audio id="audio1" controls></audio>
+    <textarea placeholder="متن آهنگ اول..."></textarea>
+  </div>
+
+  <!-- صفحه 2 -->
+  <div class="page hidden" id="page2">
+    <h2>آهنگ دوم 💗</h2>
+    <input type="file" accept="audio/*" onchange="loadAudio(event,2)">
+    <audio id="audio2" controls></audio>
+    <textarea placeholder="متن آهنگ دوم..."></textarea>
+  </div>
+
+  <!-- صفحه 3 -->
+  <div class="page hidden" id="page3">
+    <h2>آهنگ سوم 💖</h2>
+    <input type="file" accept="audio/*" onchange="loadAudio(event,3)">
+    <audio id="audio3" controls></audio>
+    <textarea placeholder="متن آهنگ سوم..."></textarea>
+  </div>
+
+  <!-- صفحه 4 -->
+  <div class="page hidden" id="page4">
+    <h2>آهنگ چهارم ❤️</h2>
+    <input type="file" accept="audio/*" onchange="loadAudio(event,4)">
+    <audio id="audio4" controls></audio>
+    <textarea placeholder="متن آهنگ چهارم..."></textarea>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevPage()">◀ قبلی</button>
+    <button onclick="nextPage()">بعدی ▶</button>
+  </div>
+
+</div>
+
+<script>
+  let currentPage = 0;
+  const totalPages = 4;
+
+  function showPage(page) {
+    const pages = ['cover','page1','page2','page3','page4'];
+    pages.forEach((id, index) => {
+      const el = document.getElementById(id);
+      if (index === page) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    });
+  }
+
+  function startBook() {
+    currentPage = 1;
+    showPage(currentPage);
+  }
+
+  function nextPage() {
+    if (currentPage < totalPages) {
+      currentPage++;
+      showPage(currentPage);
+    }
+  }
+
+  function prevPage() {
+    if (currentPage > 1) {
+      currentPage--;
+      showPage(currentPage);
+    }
+  }
+
+  function loadAudio(event, index) {
+    const audio = document.getElementById('audio' + index);
+    audio.src = URL.createObjectURL(event.target.files[0]);
+  }
+</script>
+
+</body>
+</html>
+
